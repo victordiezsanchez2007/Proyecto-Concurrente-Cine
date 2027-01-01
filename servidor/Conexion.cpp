@@ -38,7 +38,12 @@ bool Conexion::enviar(const std::string& texto) {   // manda una linea al client
 }
 
 
-std::string Conexion::descripcion() {
+std::string Conexion::descripcion() {   // devuelve "ip:puerto" del cliente
     // TODO: "ip:puerto" del otro extremo, sin excepciones (con asio::error_code).
-    return "desconocido";
+    asio::error_code error;                                            // aqui se apunta si algo falla
+    asio::ip::tcp::endpoint cliente = _socket.remote_endpoint(error);  // direccion del otro extremo
+    if (error) return "desconocido";                                   // si no se puede saber
+    return cliente.address().to_string() + ":"                         // la IP...
+           + std::to_string(cliente.port());                           // ...y el puerto
 }
+
