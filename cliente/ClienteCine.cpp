@@ -12,14 +12,26 @@ ClienteCine::ClienteCine(const std::string& servidor, unsigned short puerto)
 
 // ---- POR HACER -------------------------------------------------------------
 
-bool ClienteCine::enviar(const std::string& texto) {
+bool ClienteCine::enviar(const std::string& texto) {    // manda una linea al servidor
     // TODO: framing (anadir protocolo::FIN_LINEA). Solo envia el hilo principal.
-    return false;
+     std::string mensaje = texto + protocolo::FIN_LINEA;                // le pegamos el '\n' al final
+    asio::error_code error;                                            // aqui se apunta si algo falla
+    asio::write(_socket, asio::buffer(mensaje), error);                // lo mandamos entero (sin mutex: solo envia un hilo)
+    return !error;                                                     // true si ha ido bien
 }
 
 bool ClienteCine::leerLinea(std::string& linea) {
     // TODO: framing, como en el servidor, con _buffer (Tema 12).
-    return false;
+    // lee una linea del servidor
+    asio::error_code error;                                            // aqui se apunta si algo falla
+    std::size_t n = asio::read_until(_socket,                          // lee del socket...
+                                     asio::dynamic_buffer(_buffer, protocolo::MAX_LINEA),  // ...en _buffer, maximo 200
+                                     protocolo::FIN_LINEA, error);     // ...hasta encontrar '\n'
+    if (error) return false;                                           // el servidor ha cerrado o error de red
+
+    linea = _buffer.substr(0, n - 1);                                  // copiamos la linea sin el '\n'
+    _buffer.erase(0, n);                                               // la quitamos del buffer; lo que sobra se queda
+    return true;                                                       // hay linea
 }
 
 void ClienteCine::recibir() {
