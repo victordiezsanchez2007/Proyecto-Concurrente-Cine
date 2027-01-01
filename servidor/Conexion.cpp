@@ -5,12 +5,27 @@
 Conexion::Conexion(asio::ip::tcp::socket socket) : _socket(std::move(socket)) {
 }
 
-bool Conexion::leerLinea(std::string& linea, bool& demasiadoLarga) {
+bool Conexion::leerLinea(std::string& linea, bool& demasiadoLarga) {   // lee una linea del cliente
     // TODO: framing. Requisito de concurrencia 8 ("Lectura de lineas como en el Tema 12"),
     //       con protocolo::FIN_LINEA y protocolo::MAX_LINEA.
-    demasiadoLarga = false;
-    return false;
+    demasiadoLarga = false;                                            // por defecto no es demasiado larga
+    asio::error_code error;                                            // aqui se apunta si algo falla
+
+    std::size_t n = asio::read_until(_socket,                          // lee del socket...
+                                     asio::dynamic_buffer(_buffer, protocolo::MAX_LINEA),  // ...en _buffer, maximo 200
+                                     protocolo::FIN_LINEA, error);     // ...hasta encontrar '\n'
+
+    if (error == asio::error::not_found) {                             // 200 bytes sin '\n'
+        demasiadoLarga = true;                                         // avisamos de linea demasiado larga
+        return false;                                                  // no hay linea valida
+    }
+    if (error) return false;                                           // el cliente se ha ido o error de red
+
+    linea = _buffer.substr(0, n - 1);                                  // copiamos la linea sin el '\n'
+    _buffer.erase(0, n);                                               // la quitamos del buffer; lo que sobra se queda
+    return true;                                                       // hay linea
 }
+
 
 bool Conexion::enviar(const std::string& texto) {
     // TODO: framing (anadir protocolo::FIN_LINEA) y requisito de concurrencia 5
