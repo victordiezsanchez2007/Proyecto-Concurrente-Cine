@@ -6,25 +6,32 @@ Este registro es obligatorio. Una entrada por cada prompt hecho a una IA (ChatGP
 
 ## Entrada 1
 
-- **Fecha:**
-- **Persona:**
-- **Herramienta:**
-- **Por que se ha preguntado** (que problema o que duda habia):
+- **Fecha:** 16/12/2026
+- **Persona:** Victor Diez Sanchez
+- **Herramienta:** Claude, usado como apoyo orientativo
+- **Por que se ha preguntado** (que problema o que duda habia): queria orientarme sobre como implementar el framing de Conexion y ClienteCine siguiendo el material de los Temas 9 a 12.
 
-- **Prompt** (copiado tal cual) o, si es autocompletado, **codigo sugerido** y que se ha cambiado de el:
+- **Prompt** (orientativo): ¿Podrias orientarme sobre como implementar el framing de Conexion y ClienteCine usando unicamente los conceptos y ejemplos de los Temas 9 a 12? Explicame las decisiones principales para que pueda escribir y entender mi propio codigo.
 
-```
-(pegar aqui el prompt o el codigo sugerido)
-```
+- **Que se ha usado de la respuesta y que se ha descartado, y por que:** se tomaron como referencia las explicaciones sobre `Conexion::leerLinea`, `enviar` y `descripcion`, y sobre `ClienteCine::enviar` y `leerLinea`. Despues se comprobo el codigo linea a linea con los ejemplos del Tema 12 (`ej02_lineas_servidor.cpp`, `ej04_calc_cliente.cpp`, `servidor_almacen.h`). Se descartaron los comentarios demasiado largos.
 
-- **Que se ha usado de la respuesta y que se ha descartado, y por que:**
+- **Como ha ayudado:** sirvio como orientacion para entender el framing; despues se repasaron las funciones linea a linea hasta poder explicarlas sin consultar la explicacion.
 
-- **Como ha ayudado:**
-
-- **Que concepto se ha aprendido o aclarado:**
+- **Que concepto se ha aprendido o aclarado:** TCP es un flujo de bytes y no separa mensajes, por eso se usa `\n` como delimitador. El buffer va como miembro para guardar lo que sobra entre lecturas. `Conexion::enviar` necesita mutex porque escriben dos hilos en el mismo socket; en el cliente solo envia un hilo.
 
 ---
 
 ## Entrada 2
 
-(copiar el bloque de la entrada 1)
+- **Fecha:** 16/12/2026
+- **Persona:** Victor Diez Sanchez
+- **Herramienta:** Claude, usado como apoyo orientativo
+- **Por que se ha preguntado:** queria entender cada linea del codigo antes de subirlo y poder explicarlo.
+
+- **Prompt** (orientativo): ¿Puedes explicarme paso a paso que hace cada linea de estas funciones? Centrate en `read_until`, `dynamic_buffer`, `substr`, `erase`, `asio::write` y `error_code`, para que pueda comprender el codigo y explicarlo con mis propias palabras.
+
+- **Que se ha usado y que se ha descartado:** se utilizo la explicacion como material de estudio; no se copio contenido al proyecto.
+
+- **Como ha ayudado:** ayudo a comprender las funciones y a prepararse para explicarlas en la defensa.
+
+- **Que concepto se ha aprendido o aclarado:** el uso de `read_until`, `dynamic_buffer`, `substr`, `erase`, `asio::write` y `error_code`.
