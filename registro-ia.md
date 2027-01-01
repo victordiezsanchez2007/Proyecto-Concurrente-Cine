@@ -35,3 +35,14 @@ Este registro es obligatorio. Una entrada por cada prompt hecho a una IA (ChatGP
 - **Como ha ayudado:** ayudo a comprender las funciones y a prepararse para explicarlas en la defensa.
 
 - **Que concepto se ha aprendido o aclarado:** el uso de `read_until`, `dynamic_buffer`, `substr`, `erase`, `asio::write` y `error_code`.
+
+## Entrada 1
+- Fecha: 01/01/2027
+- Persona: Brayan - Git: Brian
+- Archivos: ClienteCine.cpp Servidor.cpp 
+- Herramienta: Gemini, usado como apoyo orientativo y de depuración
+- Por qué se ha preguntado: verificar el ciclo del hilo receptor y si estaba bien, revisar el flujo de HELLO/QUIT y resolver conflictos de rebase/stash sin pisar archivos de los otros compañeros.
+- Prompt: ¿Por qué falla el enlace de servidor.exe, qué hace Conexion::leerLinea en este flujo y cómo resolver un conflicto de rebase/stash dejando fuera servidor/Conexion.cpp?
+- Qué se ha usado y qué se ha descartado: se usaron los diagnósticos y pasos de Git como guía; se descartó incorporar cambios locales de servidor/Conexion.cpp y ListaClientes.cpp en mis commits para no tener conflictos con esos archivos de mis compañeros.
+- Cómo me ha ayudado: permitió aislar el proceso bloqueado, separar los commits de cliente y servidor, completar el rebase sobre main y dejar el árbol limpio.
+- Qué concepto se ha aprendido o aclarado: manejo de error_code/not_found en read_until, ciclo de vida de std::thread (detach/join), resolución de rebase/stash y alcance de commits en trabajo en equipo.
