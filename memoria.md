@@ -14,6 +14,10 @@ Equipo:
 | --- | --- | --- | --- |
 | 16/12/2026 | 1 h | Victor Diez Sanchez | Subir el proyecto base a GitHub y reparto del trabajo |
 | 01/01/2027 | 2 h 20 min | Victor Diez Sanchez | Sesion 1 (Conexion): framing en Conexion y ClienteCine |
+| 16-12-2026 | 1 h | Brayan Felipe Diaz  | Descomprimir carpeta proyecto base y extraer todo a una nueva carpeta e ingresar al repositorio |
+| 22-12-2026 | 1 h 30 min | Brayan Felipe Diaz  | Sesion 1 aceptar conexiones TCP, lanzar un hilo por cliente en servidor |
+| 01-01-2026 | 5 h | Brayan Felipe Diaz  | Sesion 2 terminar X completo en Servidor.cpp y actualización de ClienteCine.cpp con Victor para que funcione correctamente con el servidor |
+
 
 ## 2. Prueba de la carrera
 
